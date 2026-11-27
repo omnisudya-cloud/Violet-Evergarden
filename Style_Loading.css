@@ -1,0 +1,120 @@
+/* ==========================================================
+   LAYAR LOADING + ANIMASI MASUK (dipakai halaman login dan dashboard)
+   Diatur oleh JAVA.loading.js
+   ========================================================== */
+
+.Loading {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;                       /* di atas semua isi, termasuk navbar */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 40%, #2b1b09 0%, #0d0a06 72%);
+    color: #f5f0a8;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.Loading.selesai {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.Loading-isi {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 24px;
+    text-align: center;
+}
+
+.Loading-permata {
+    position: relative;
+    width: 92px;
+    animation: loadingMelayang 3s ease-in-out infinite;
+}
+
+/* lingkaran cahaya yang berdenyut di belakang permata */
+.Loading-permata::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 300px;
+    height: 300px;
+    margin: -150px 0 0 -150px;
+    border-radius: 50%;
+    background: radial-gradient(circle closest-side, rgba(140, 255, 190, 0.7) 0%, rgba(60, 220, 130, 0.25) 45%, transparent 100%);
+    animation: loadingDenyut 1.8s ease-in-out infinite;
+}
+
+.Loading-permata img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 18px rgba(90, 255, 160, 0.8));
+}
+
+.Loading-judul {
+    margin: 14px 0 0;
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 12px rgba(242, 196, 106, 0.45);
+}
+
+.Loading-teks {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.85rem;
+    opacity: 0.75;
+}
+
+.Loading-bar {
+    width: min(260px, 70vw);
+    height: 4px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.15);
+    overflow: hidden;
+}
+
+.Loading-bar span {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #F2C46A, #f5f0a8);
+}
+
+@keyframes loadingMelayang {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -8px; }
+}
+
+@keyframes loadingDenyut {
+    0%, 100% { opacity: 0.45; transform: scale(0.85); }
+    50%      { opacity: 1;    transform: scale(1.1); }
+}
+
+/* ---------- Animasi masuk kotak (sama dengan halaman profil) ---------- */
+.anim-awal { opacity: 0; }
+
+.anim-awal.muncul {
+    animation: masukNaik 0.7s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+    animation-delay: var(--jeda, 0s);
+}
+
+@keyframes masukNaik {
+    from { opacity: 0; transform: translateY(32px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .Loading-permata,
+    .Loading-permata::before { animation: none; }
+    .anim-awal { opacity: 1; }
+    .anim-awal.muncul { animation: none; }
+}
