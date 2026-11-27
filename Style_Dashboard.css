@@ -978,3 +978,62 @@ body {
     .Container-kotak:hover,
     .Story-card:hover { transform: none; }
 }
+
+
+/* ==========================================================
+   PERMATA VIOLET (bercahaya saat scroll, diatur JAVA.permata.js)
+   --glow   : 0 sampai 1, tingkat cahaya
+   --miring : sudut miring permata mengikuti scroll
+   ========================================================== */
+.Permata {
+    --glow: 0.25;
+    --miring: 0deg;
+    position: fixed;
+    right: 26px;
+    bottom: 30px;
+    z-index: 50;                 /* di bawah navbar (100), di atas isi halaman */
+    width: 78px;
+    pointer-events: none;        /* tidak menghalangi klik */
+    animation: permataMasuk 1s ease both, permataMelayang 4.5s ease-in-out infinite;
+}
+
+/* lingkaran cahaya di belakang permata */
+.Permata::before {
+    content: "";
+    position: absolute;
+    inset: -70%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(140, 255, 190, 0.85) 0%, rgba(60, 220, 130, 0.35) 35%, transparent 65%);
+    opacity: calc(var(--glow) * 0.6);
+    transform: scale(calc(0.7 + var(--glow) * 0.6));
+    mix-blend-mode: screen;
+    z-index: -1;
+}
+
+.Permata img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform: perspective(500px) rotateY(var(--miring)) scale(calc(1 + var(--glow) * 0.12));
+    filter:
+        drop-shadow(0 0 calc(6px + var(--glow) * 26px) rgba(90, 255, 160, calc(0.3 + var(--glow) * 0.65)))
+        brightness(calc(1 + var(--glow) * 0.35));
+}
+
+@keyframes permataMelayang {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -8px; }
+}
+
+@keyframes permataMasuk {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@media (max-width: 700px) {
+    .Permata { width: 52px; right: 12px; bottom: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .Permata { animation: none; }
+}
