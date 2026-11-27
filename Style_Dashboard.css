@@ -946,6 +946,11 @@ body {
 }
 
 
+/* ==========================================================
+   EFEK HOVER KOTAK: naik ke atas + bayangan menyala emas
+   (Kartu karakter tidak ikut, karena posisinya sudah diatur
+   oleh animasi geser karosel.)
+   ========================================================== */
 .Container-teks,
 .Container-side-judul,
 .Container-info-card,
