@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Violet Evergarden</title>
+    <!-- Menghubungkan aset eksternal -->
+    <link rel="icon" type="jpg/png" href="Picture.LogoVE.png">
+    <link rel="stylesheet" href="Style_Dashboard.css?v=2">
+    <!-- BARU: harus setelah Style_Dashboard.css -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Poppins:wght@400;500;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<!-- class Container-body dihapus dari body, dipindah ke bagian hero di bawah -->
+<body>
+    <!-- HEADER: tetap langsung di dalam body supaya bisa sticky -->
+    <div class="Container-header">
+        <div class="Container-logo">
+            <img src="Picture.LogoVG.png" alt="Logo" class="logo">
+            <span class="Container-logo-teks">Violet Evergarden</span>
+        </div>
+
+        <div class="Container-navbar">
+            <a href="#Story">Story</a>
+            <a href="#Character">Character</a>
+            <a href="html_Profile.html" class="aktif">Profile</a>
+            <span id="nama-user" class="Container-user"></span>
+            <a href="#" id="btn-keluar">Keluar</a>
+        </div>
+
+        <form class="Container-search" action="#" method="get">
+            <input type="text" name="q" placeholder="Cari Story..." class="Container-search-input">
+            <button type="submit" class="Container-search-BTN">Cari</button>
+        </form>
+    </div>
+
+    <!-- HERO: isi dashboard lama dibungkus di sini -->
+    <section class="Container-hero Container-body">
+
+        <!-- Judul dtengah dan deskripsi singkat-->
+        <div class="Container-judul-wrap">
+            <p class="Container-subjudul">Violet</p>
+            <h1 class="Container-judul"> Evergarden</h1>
+        </div>
+
+        <div class="Container-main">
+            <p class="Container-teks">Violet Evergarden adalah seri light novel Jepang karya Kana Akatsuki yang
+                diilustrasikan oleh Akiko Takase, yang kemudian diadaptasi menjadi serial anime populer oleh Kyoto
+                Animation. Ceritanya berpusat pada Violet Evergarden, mantan prajurit yang menjadi "Auto Memory Doll"
+                (penulis surat otomatis) untuk memahami arti cinta dan emosi manusia setelah perang berakhir, sambil
+                mencari makna dari kata-kata terakhir Mayor Gilbert: "Aku mencintaimu"
+            </p>
+        </div>
+
+        <!-- BOX KIRI (detail anime dan novel) -->
+        <aside class="Container-side-Container-side-kiri">
+            <h2 class="Container-side-judul">Detail of
+                Anime and Novel</h2>
+            <div class="Container-info-card">
+                <h4 class="Container-info-sub">Anime</h4>
+                <ul class="Container-info-list">
+                    <li><span>Studio</span> Kyoto Animation</li>
+                    <li><span>Tayang</span> Jan - Apr 2018</li>
+                    <li><span>Episode</span> 13 + 1 OVA</li>
+                    <li><span>Sutradara</span> Taishi Ishidate</li>
+                    <li><span>Skenario</span> Reiko Yoshida</li>
+                    <li><span>Genre</span> Coming-of-age, Steampunk</li>
+                    <li><span>Film</span> Eternity and the Auto Memory Doll (2019), The Movie (2020)</li>
+                </ul>
+
+                <h4 class="Container-info-sub">Novel</h4>
+                <ul class="Container-info-list">
+                    <li><span>Penulis</span> Kana Akatsuki</li>
+                    <li><span>Ilustrator</span> Akiko Takase</li>
+                    <li><span>Penerbit</span> Kyoto Animation (KA Esuma Bunko)</li>
+                    <li><span>Volume</span> 4</li>
+                    <li><span>Terbit</span> Des 2015 - Mar 2020</li>
+                    <li><span>Penghargaan</span> Grand Prize Kyoto Animation Award ke-5 (2014)</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!--BOX KANAN (video opening dan cover novel) -->
+        <aside class="Container-side-Container-side-kanan">
+            <div class="Container-kotak">
+                <h3 class="Container-kotak-judul">Opening Anime</h3>
+                <div class="Container-video-wrap">
+                    <a href="https://youtu.be/ZAKuyZEyZjY" target="_blank" class="Container-video-link">
+                        <img src="https://img.youtube.com/vi/ZAKuyZEyZjY/hqdefault.jpg"
+                            alt="Opening Violet Evergarden">
+                        <span class="Container-video-play">▶</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="Container-kotak">
+                <h3 class="Container-kotak-judul">Cover Novel</h3>
+                <img src="Picture.novel-removebg-preview.png" alt="Cover novel Violet Evergarden"
+                    class="Container-cover">
+            </div>
+        </aside>
+    </section>
+
+    <!-- BARU: BAGIAN STORY -->
+    <section class="Story" id="Story">
+        <p class="Story-subjudul">The</p>
+        <h2 class="Story-judul">Story</h2>
+
+        <p class="Container-teks">Violet Evergarden mengikuti seorang mantan prajurit yang harus belajar menjadi
+            manusia setelah perang usai. Lewat surat-surat yang ia tulis untuk orang lain, Violet perlahan memahami
+            perasaan yang selama ini tidak pernah diajarkan kepadanya.</p>
+
+        <div class="Story-grid">
+            <article class="Story-card">
+                <h3>Perang dan Kehilangan</h3>
+                <p>Violet dibesarkan sebagai senjata dan bertempur di bawah komando Mayor Gilbert Bougainvillea.
+                    Di akhir perang ia terluka parah dan kehilangan kedua lengannya, sementara Gilbert dikabarkan
+                    gugur setelah meninggalkan kata-kata yang tidak ia mengerti: "Aku mencintaimu".</p>
+            </article>
+
+            <article class="Story-card">
+                <h3>Auto Memory Doll</h3>
+                <p>Dengan lengan prostesis logam, Violet bekerja di perusahaan pos CH di kota Leiden. Di sana ia
+                    menjadi Auto Memory Doll, penulis surat yang menuangkan perasaan kliennya ke dalam kata-kata.</p>
+            </article>
+
+            <article class="Story-card">
+                <h3>Surat dan Perasaan</h3>
+                <p>Ia melayani klien dari berbagai kalangan, mulai dari seorang putri, penulis naskah, hingga ibu yang
+                    sakit parah. Dari mereka Violet belajar bahwa kata-kata mampu menyampaikan perasaan yang tak
+                    sanggup diucapkan langsung.</p>
+            </article>
+
+            <article class="Story-card">
+                <h3>Arti "Aku Mencintaimu"</h3>
+                <p>Setiap surat membawa Violet selangkah lebih dekat untuk memahami pesan terakhir Gilbert, sekaligus
+                    berdamai dengan masa lalunya sebagai prajurit.</p>
+            </article>
+        </div>
+
+        <!-- Ganti href dengan halaman/link tujuan tombol -->
+        <a href="https://www.webnovel.com/id/book/28744889708718905" class="Story-BTN">Story in Light Novel</a>
+    </section>
+ <!-- bagian Character -->
+<section class="Character" id="Character" aria-labelledby="Character-title">
+    <div class="Char-heading">
+        <p class="Char-subtitle">Meet The</p>
+        <h2 class="Char-title" id="Character-title">Character</h2>
+        <p class="Char-intro">
+            Kenali sosok-sosok yang membentuk perjalanan Violet Evergarden,
+            dari medan perang hingga dunia yang dipenuhi surat dan perasaan.
+        </p>
+    </div>
+
+    <div class="Char-stage">
+        <button class="Char-arrow Char-prev" id="char-prev" type="button" aria-label="Karakter sebelumnya">←</button>
+
+        <!-- Semua kartu dibuat oleh JAVA.character.js -->
+        <div class="Char-viewport" id="char-viewport"></div>
+
+        <button class="Char-arrow Char-next" id="char-next" type="button" aria-label="Karakter berikutnya">→</button>
+    </div>
+
+    <div class="Char-dots" id="char-dots"></div>
+    <p class="Char-counter" id="char-counter" aria-live="polite"></p>
+</section>
+
+    <script type="module" src="JAVA.dashboard.js?v=3"></script>
+    <script src="JAVA.character.js"></script>
+
+    <!-- BARU: beri latar pada navbar saat halaman di-scroll -->
+    <script>
+        const header = document.querySelector('.Container-header');
+        const cekScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+        window.addEventListener('scroll', cekScroll, { passive: true });
+        cekScroll();
+    </script>
+</body>
+
+</html>
+

@@ -26,7 +26,7 @@ const firebaseConfig = {
 
 
 // Halaman tujuan setelah berhasil masuk
-const HALAMAN_TUJUAN = "index.html";
+const HALAMAN_TUJUAN = "html_Dasbroard.html";
 
 // ------------------------------------------------------------
 const $ = (selector) => document.querySelector(selector);

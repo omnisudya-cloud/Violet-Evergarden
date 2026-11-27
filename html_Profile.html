@@ -12,25 +12,27 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Poppins:wght@400;500;600&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="Style_Profile.css">
+    <link rel="stylesheet" href="Style_Profile.css?v=3">
 </head>
 
 <body>
 
     <!-- HEADER (sama dengan dashboard) -->
     <header class="Profile-header">
-        <a href="index.html" class="Profile-logo">
+        <a href="html_Dasbroard.html" class="Profile-logo">
             <img src="Picture.LogoVG.png" alt="Logo">
             <span class="Profile-logo-teks">Violet Evergarden</span>
         </a>
 
         <nav class="Profile-navbar">
-            <a href="index.html#Story">Story</a>
-            <a href="index.html#Character">Character</a>
+            <a href="html_Dasbroard.html#Story">Story</a>
+            <a href="html_Dasbroard.html#Character">Character</a>
             <a href="html_Profile.html" class="aktif">Profile</a>
+            <span id="nama-user" class="Profile-user"></span>
+            <a href="#" id="btn-keluar">Keluar</a>
         </nav>
 
-        <a href="index.html" class="Profile-kembali">Kembali ke Dashboard</a>
+        <a href="html_Dasbroard.html" class="Profile-kembali">Kembali ke Dashboard</a>
     </header>
 
     <main class="Profile-main">
@@ -48,6 +50,11 @@
                 Mahasiswa Ilmu Komputer yang suka merancang tampilan,
                 dari ilustrasi digital sampai halaman web.
             </p>
+
+            <button type="button" class="Profile-suka" id="btn-suka" aria-pressed="false">
+                <span class="Profile-suka-ikon" id="suka-ikon" aria-hidden="true">♡</span>
+                <span id="suka-teks">Suka profil ini</span>
+            </button>
         </div>
 
         <!-- KARTU INFORMASI -->
@@ -75,30 +82,60 @@
             <article class="Profile-kartu">
                 <h2 class="Profile-kartu-judul">Keahlian</h2>
                 <ul class="Profile-chip">
-                    <li>HTML</li>
-                    <li>CSS</li>
-                    <li>Desain digital</li>
-                    <li>UI/UX</li>
-                    <li>Dokumen</li>
+                    <li><button type="button" aria-pressed="false" data-info="Menyusun kerangka halaman web, dari dashboard sampai profil ini.">HTML</button></li>
+                    <li><button type="button" aria-pressed="false" data-info="Mengatur tampilan: tata letak, warna, dan efek kaca transparan di website ini.">CSS</button></li>
+                    <li><button type="button" aria-pressed="false" data-info="Merancang ilustrasi dan visual digital, sampai jadi tampilan halaman web.">Desain digital</button></li>
+                    <li><button type="button" aria-pressed="false" data-info="Memikirkan alur dan kenyamanan pengguna saat memakai sebuah halaman.">UI/UX</button></li>
+                    <li><button type="button" aria-pressed="false" data-info="Menyusun dokumen dan laporan untuk keperluan kuliah.">Dokumen</button></li>
                 </ul>
+                <p class="Profile-info-skill" id="info-skill" aria-live="polite">Klik salah satu keahlian untuk melihat penjelasannya.</p>
             </article>
 
             <article class="Profile-kartu Profile-kartu-lebar">
                 <h2 class="Profile-kartu-judul">Kontak</h2>
                 <ul class="Profile-kontak">
                     <!-- Ganti dengan kontakmu sendiri -->
-                    <li><a href="mailto:omnisudyajoy@gmail.com">omnisudyajoy@gmail.com</a></li>
+                    <li>
+                        <a href="mailto:omnisudyajoy@gmail.com">omnisudyajoy@gmail.com</a>
+                        <button type="button" class="Profile-btn-kecil" data-salin="omnisudyajoy@gmail.com">Salin</button>
+                    </li>
                     <li><a href="https://instagram.com/omnijoyboy" target="_blank" rel="noopener">@omnijoyboy</a></li>
                 </ul>
+            </article>
+
+            <!-- KIRIM PESAN -->
+            <article class="Profile-kartu Profile-kartu-lebar">
+                <h2 class="Profile-kartu-judul">Kirim Pesan</h2>
+                <form id="form-pesan" class="Profile-form" novalidate>
+                    <label for="nama-pengirim">Nama kamu</label>
+                    <input type="text" id="nama-pengirim" name="nama" maxlength="40" placeholder="Contoh: Sari" autocomplete="name">
+
+                    <label for="pesan">Pesan</label>
+                    <textarea id="pesan" name="pesan" rows="4" maxlength="300" placeholder="Tulis kesan atau saranmu untuk website ini..."></textarea>
+                    <span class="Profile-hitung" id="pesan-hitung">0/300</span>
+
+                    <button type="submit" class="Profile-btn">Kirim lewat email</button>
+                    <p class="Profile-status" id="form-status" aria-live="polite"></p>
+                </form>
+            </article>
+
+            <!-- KUIS -->
+            <article class="Profile-kartu Profile-kartu-lebar" id="kuis">
+                <h2 class="Profile-kartu-judul">Kuis: Seberapa Kenal Violet Evergarden?</h2>
+                <div id="kuis-isi"></div>
             </article>
 
         </div>
     </main>
 
+    <div class="Profile-toast" id="toast" role="status" aria-live="polite"></div>
+
     <footer class="Profile-footer">
         <p>Dibuat oleh Omni Sudya Joy, UPN Veteran Jakarta. Data anime dan novel dari Wikipedia.</p>
     </footer>
-    <script type="module" src="JAVA.Profile.js"></script>
+    <!-- Penjaga login: sama dengan dashboard (belum login -> ke halaman login) -->
+    <script type="module" src="JAVA.dashboard.js?v=3"></script>
+    <script type="module" src="JAVA.Profile.js?v=2"></script>
 
 </body>
 

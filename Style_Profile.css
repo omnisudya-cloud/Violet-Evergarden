@@ -1,3 +1,4 @@
+
 /*Fondasi */
 * {
     box-sizing: border-box;
@@ -546,4 +547,18 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
     .Profile-suka.pop { animation: none; }
     .Profile-toast { transition: none; }
+}
+
+/* Nama pengguna di navbar (setelah login) */
+.Profile-user {
+    padding: 0 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    white-space: nowrap;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+@media (max-width: 760px) {
+    .Profile-navbar { flex-wrap: wrap; justify-content: center; max-width: 100%; }
+    .Profile-navbar a { padding: 6px 12px; }
 }

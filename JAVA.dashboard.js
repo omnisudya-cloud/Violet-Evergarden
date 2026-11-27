@@ -15,7 +15,7 @@ const firebaseConfig = {
     measurementId: "G-349TDZQ1G8"
 };
 
-const HALAMAN_LOGIN = "html_login.html";
+const HALAMAN_LOGIN = "index.html";
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
