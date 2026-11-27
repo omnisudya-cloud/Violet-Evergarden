@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | Violet Evergarden</title>
+    <link rel="icon" type="image/png" href="Picture.LogoVG.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Poppins:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="Style_Profile.css">
+</head>
+
+<body>
+
+    <!-- HEADER (sama dengan dashboard) -->
+    <header class="Profile-header">
+        <a href="index.html" class="Profile-logo">
+            <img src="Picture.LogoVG.png" alt="Logo">
+            <span class="Profile-logo-teks">Violet Evergarden</span>
+        </a>
+
+        <nav class="Profile-navbar">
+            <a href="index.html#Story">Story</a>
+            <a href="index.html#Character">Character</a>
+            <a href="html_Profile.html" class="aktif">Profile</a>
+        </nav>
+
+        <a href="index.html" class="Profile-kembali">Kembali ke Dashboard</a>
+    </header>
+
+    <main class="Profile-main">
+        <!-- PERKENALAN -->
+        <div class="Profile-hero">
+            <div class="Profile-foto">
+                <span class="Profile-foto-inisial">O</span>
+                <!-- Ganti foto-profil.jpg dengan nama file fotomu -->
+                <img src="Picture.pp.jpeg" alt="Foto Omni Sudya Joy" onerror="this.remove()">
+            </div>
+
+            <p class="Profile-subjudul">Pembuat Website</p>
+            <h1 class="Profile-judul">Omni Sudya Joy</h1>
+            <p class="Profile-tagline">
+                Mahasiswa Ilmu Komputer yang suka merancang tampilan,
+                dari ilustrasi digital sampai halaman web.
+            </p>
+        </div>
+
+        <!-- KARTU INFORMASI -->
+        <div class="Profile-grid">
+
+            <article class="Profile-kartu">
+                <h2 class="Profile-kartu-judul">Tentang Saya</h2>
+                <p>
+                    Halo, saya Omni. Website ini saya buat untuk mengenalkan
+                    novel dan anime Violet Evergarden lewat tampilan yang saya
+                    rancang sendiri, mulai dari tata letak sampai gaya kacanya.
+                </p>
+            </article>
+
+            <div id="Biodata"></div>
+
+            <article class="Profile-kartu">
+                <h2 class="Profile-kartu-judul">Pendidikan</h2>
+                <ul class="Profile-list">
+                    <li><span>Kampus</span> UPN Veteran Jakarta</li>
+                    <li><span>Fakultas</span> Ilmu Komputer</li>
+                </ul>
+            </article>
+
+            <article class="Profile-kartu">
+                <h2 class="Profile-kartu-judul">Keahlian</h2>
+                <ul class="Profile-chip">
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>Desain digital</li>
+                    <li>UI/UX</li>
+                    <li>Dokumen</li>
+                </ul>
+            </article>
+
+            <article class="Profile-kartu Profile-kartu-lebar">
+                <h2 class="Profile-kartu-judul">Kontak</h2>
+                <ul class="Profile-kontak">
+                    <!-- Ganti dengan kontakmu sendiri -->
+                    <li><a href="mailto:omnisudyajoy@gmail.com">omnisudyajoy@gmail.com</a></li>
+                    <li><a href="https://instagram.com/omnijoyboy" target="_blank" rel="noopener">@omnijoyboy</a></li>
+                </ul>
+            </article>
+
+        </div>
+    </main>
+
+    <footer class="Profile-footer">
+        <p>Dibuat oleh Omni Sudya Joy, UPN Veteran Jakarta. Data anime dan novel dari Wikipedia.</p>
+    </footer>
+    <script type="module" src="JAVA.Profile.js"></script>
+
+</body>
+
+</html>
