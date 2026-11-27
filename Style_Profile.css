@@ -324,18 +324,6 @@ a:focus-visible {
     margin: 0;
 }
 
-#Biodata{
-    padding: 20px;
-    background: rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 18px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-    font-size: 0.9rem;
-    line-height: 1.6;
-}
-
 /* ---------- RESPONSIF ---------- */
 @media (max-width: 900px) {
     .Profile-grid {
