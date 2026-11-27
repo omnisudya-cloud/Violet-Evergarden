@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login | Violet Evergarden</title>
+    <title>Profile | Violet Evergarden</title>
     <link rel="icon" type="image/png" href="Picture.LogoVG.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,98 +12,127 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Poppins:wght@400;500;600&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="Style_Login.css">
+    <link rel="stylesheet" href="Style_Profile.css?v=2">
 </head>
 
 <body>
 
     <!-- HEADER (sama dengan dashboard) -->
-    <header class="Login-header">
-        <a href="index.html" class="Login-logo">
+    <header class="Profile-header">
+        <a href="index.html" class="Profile-logo">
             <img src="Picture.LogoVG.png" alt="Logo">
-            <span class="Login-logo-teks">Violet Evergarden</span>
+            <span class="Profile-logo-teks">Violet Evergarden</span>
         </a>
-        <a href="index.html" class="Login-kembali">Kembali ke Dashboard</a>
+
+        <nav class="Profile-navbar">
+            <a href="index.html#Story">Story</a>
+            <a href="index.html#Character">Character</a>
+            <a href="html_Profile.html" class="aktif">Profile</a>
+        </nav>
+
+        <a href="index.html" class="Profile-kembali">Kembali ke Dashboard</a>
     </header>
 
-    <main class="Login-main">
-        <section class="Login-kartu" aria-labelledby="judul-login">
-
-            <p class="Login-subjudul">Selamat Datang</p>
-            <h1 class="Login-judul" id="judul-login">Login</h1>
-
-            <!-- Pilihan Masuk / Daftar -->
-            <div class="Login-tab">
-                <button type="button" data-mode="masuk" aria-pressed="true">Masuk</button>
-                <button type="button" data-mode="daftar" aria-pressed="false">Daftar</button>
+    <main class="Profile-main">
+        <!-- PERKENALAN -->
+        <div class="Profile-hero">
+            <div class="Profile-foto">
+                <span class="Profile-foto-inisial">O</span>
+                <!-- Ganti foto-profil.jpg dengan nama file fotomu -->
+                <img src="Picture.pp.jpeg" alt="Foto Omni Sudya Joy" onerror="this.remove()">
             </div>
 
-            <!-- Google -->
-            <button type="button" id="btn-google" class="Login-google">
-                <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true">
-                    <path fill="#EA4335"
-                        d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
-                    <path fill="#4285F4"
-                        d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
-                    <path fill="#FBBC05"
-                        d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
-                    <path fill="#34A853"
-                        d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
-                </svg>
-                <span>Lanjutkan dengan Google</span>
-            </button>
-
-            <div class="Login-pemisah"><span>atau dengan email</span></div>
-
-            <!-- Email dan password -->
-            <form id="form-login" novalidate>
-
-                <div class="Login-field" data-mode-only="daftar" hidden>
-                    <label for="nama">Nama</label>
-                    <input type="text" id="nama" name="nama" placeholder="Nama kamu" autocomplete="name">
-                </div>
-
-                <div class="Login-field">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" placeholder="nama@email.com" autocomplete="email"
-                        required>
-                </div>
-
-                <div class="Login-field">
-                    <label for="password">Password</label>
-                    <div class="Login-password">
-                        <input type="password" id="password" name="password" placeholder="Minimal 6 karakter"
-                            autocomplete="current-password" required>
-                        <button type="button" id="btn-lihat" class="Login-lihat"
-                            aria-label="Tampilkan password">Lihat</button>
-                    </div>
-                </div>
-
-                <div class="Login-field" data-mode-only="daftar" hidden>
-                    <label for="konfirmasi">Ulangi password</label>
-                    <input type="password" id="konfirmasi" name="konfirmasi" placeholder="Ketik ulang password"
-                        autocomplete="new-password">
-                </div>
-
-                <div class="Login-lupa" data-mode-only="masuk">
-                    <button type="button" id="btn-lupa">Lupa password?</button>
-                </div>
-
-                <button type="submit" id="btn-submit" class="Login-submit">Masuk</button>
-            </form>
-
-            <p id="pesan" class="Login-pesan" role="status" aria-live="polite"></p>
-
-            <p id="catatan-config" class="Login-catatan" hidden>
-                Firebase belum diatur. Isi <code>firebaseConfig</code> di file <code>login.js</code>
-                supaya tombol masuk berfungsi.
+            <p class="Profile-subjudul">Pembuat Website</p>
+            <h1 class="Profile-judul">Omni Sudya Joy</h1>
+            <p class="Profile-tagline">
+                Mahasiswa Ilmu Komputer yang suka merancang tampilan,
+                dari ilustrasi digital sampai halaman web.
             </p>
 
-        </section>
+            <button type="button" class="Profile-suka" id="btn-suka" aria-pressed="false">
+                <span class="Profile-suka-ikon" id="suka-ikon" aria-hidden="true">♡</span>
+                <span id="suka-teks">Suka profil ini</span>
+            </button>
+        </div>
+
+        <!-- KARTU INFORMASI -->
+        <div class="Profile-grid">
+
+            <article class="Profile-kartu">
+                <h2 class="Profile-kartu-judul">Tentang Saya</h2>
+                <p>
+                    Halo, saya Omni. Website ini saya buat untuk mengenalkan
+                    novel dan anime Violet Evergarden lewat tampilan yang saya
+                    rancang sendiri, mulai dari tata letak sampai gaya kacanya.
+                </p>
+            </article>
+
+            <div id="Biodata"></div>
+
+            <article class="Profile-kartu">
+                <h2 class="Profile-kartu-judul">Pendidikan</h2>
+                <ul class="Profile-list">
+                    <li><span>Kampus</span> UPN Veteran Jakarta</li>
+                    <li><span>Fakultas</span> Ilmu Komputer</li>
+                </ul>
+            </article>
+
+            <article class="Profile-kartu">
+                <h2 class="Profile-kartu-judul">Keahlian</h2>
+                <ul class="Profile-chip">
+                    <li><button type="button" aria-pressed="false" data-info="Menyusun kerangka halaman web, dari dashboard sampai profil ini.">HTML</button></li>
+                    <li><button type="button" aria-pressed="false" data-info="Mengatur tampilan: tata letak, warna, dan efek kaca transparan di website ini.">CSS</button></li>
+                    <li><button type="button" aria-pressed="false" data-info="Merancang ilustrasi dan visual digital, sampai jadi tampilan halaman web.">Desain digital</button></li>
+                    <li><button type="button" aria-pressed="false" data-info="Memikirkan alur dan kenyamanan pengguna saat memakai sebuah halaman.">UI/UX</button></li>
+                    <li><button type="button" aria-pressed="false" data-info="Menyusun dokumen dan laporan untuk keperluan kuliah.">Dokumen</button></li>
+                </ul>
+                <p class="Profile-info-skill" id="info-skill" aria-live="polite">Klik salah satu keahlian untuk melihat penjelasannya.</p>
+            </article>
+
+            <article class="Profile-kartu Profile-kartu-lebar">
+                <h2 class="Profile-kartu-judul">Kontak</h2>
+                <ul class="Profile-kontak">
+                    <!-- Ganti dengan kontakmu sendiri -->
+                    <li>
+                        <a href="mailto:omnisudyajoy@gmail.com">omnisudyajoy@gmail.com</a>
+                        <button type="button" class="Profile-btn-kecil" data-salin="omnisudyajoy@gmail.com">Salin</button>
+                    </li>
+                    <li><a href="https://instagram.com/omnijoyboy" target="_blank" rel="noopener">@omnijoyboy</a></li>
+                </ul>
+            </article>
+
+            <!-- KIRIM PESAN -->
+            <article class="Profile-kartu Profile-kartu-lebar">
+                <h2 class="Profile-kartu-judul">Kirim Pesan</h2>
+                <form id="form-pesan" class="Profile-form" novalidate>
+                    <label for="nama-pengirim">Nama kamu</label>
+                    <input type="text" id="nama-pengirim" name="nama" maxlength="40" placeholder="Contoh: Sari" autocomplete="name">
+
+                    <label for="pesan">Pesan</label>
+                    <textarea id="pesan" name="pesan" rows="4" maxlength="300" placeholder="Tulis kesan atau saranmu untuk website ini..."></textarea>
+                    <span class="Profile-hitung" id="pesan-hitung">0/300</span>
+
+                    <button type="submit" class="Profile-btn">Kirim lewat email</button>
+                    <p class="Profile-status" id="form-status" aria-live="polite"></p>
+                </form>
+            </article>
+
+            <!-- KUIS -->
+            <article class="Profile-kartu Profile-kartu-lebar" id="kuis">
+                <h2 class="Profile-kartu-judul">Kuis: Seberapa Kenal Violet Evergarden?</h2>
+                <div id="kuis-isi"></div>
+            </article>
+
+        </div>
     </main>
 
-    <!-- type="module" wajib. Buka lewat Live Server, bukan klik dua kali file -->
-    <script type="module" src="JAVA.login.js"></script>
+    <div class="Profile-toast" id="toast" role="status" aria-live="polite"></div>
+
+    <footer class="Profile-footer">
+        <p>Dibuat oleh Omni Sudya Joy, UPN Veteran Jakarta. Data anime dan novel dari Wikipedia.</p>
+    </footer>
+    <script type="module" src="JAVA.Profile.js?v=2"></script>
+
 </body>
 
 </html>
