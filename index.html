@@ -13,9 +13,21 @@
         href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Poppins:wght@400;500;600&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="Style_Login.css">
+    <link rel="stylesheet" href="Style_Loading.css?v=2">
+    <link rel="preload" as="image" href="Picture.Permata.png">
 </head>
 
 <body>
+
+    <!-- LAYAR LOADING (diatur JAVA.loading.js) -->
+    <div class="Loading" id="loading-screen" role="status" aria-live="polite">
+        <div class="Loading-isi">
+            <div class="Loading-permata"><img src="Picture.Permata.png" alt=""></div>
+            <p class="Loading-judul">Violet Evergarden</p>
+            <p class="Loading-teks">Memuat halaman...</p>
+            <div class="Loading-bar"><span id="loading-bar-isi"></span></div>
+        </div>
+    </div>
 
     <!-- HEADER (sama dengan dashboard) -->
     <header class="Login-header">
@@ -101,6 +113,8 @@
 
         </section>
     </main>
+
+    <script src="JAVA.loading.js?v=1"></script>
 
     <!-- type="module" wajib. Buka lewat Live Server, bukan klik dua kali file -->
     <script type="module" src="JAVA.login.js?v=3"></script>
