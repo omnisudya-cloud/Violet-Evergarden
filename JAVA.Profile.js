@@ -1,4 +1,41 @@
+const nama ="Omni Sudya Joy";
+let usia ="18"
 
+let Biodata = document.getElementById ('Biodata');
+
+
+function generatebiodata (){
+    let generasi;
+
+    if (usia > 10 && usia <= 18){
+        generasi ='generasi remaja';
+        
+    } 
+    else if ( usia > 18 && usia <= 30 ){
+        generasi ='generasi Dewasa';
+    }
+    else if (usia > 30) {
+        generasi ='kamu udah lewat batas usia'
+    } 
+    else if (usia > 2 && usia < 10) {
+        generasi = 'generasi anak-anak'
+    }
+    else {
+        generasi = 'generasi bayi'
+    }
+    if (Biodata) Biodata.innerHTML = generasi;
+    return generasi
+}
+
+console.log (nama)
+console.log (usia)
+
+generatebiodata();
+
+/* ==========================================================
+   INTERAKSI HALAMAN PROFIL
+   toast, salin email, suka, info keahlian, form pesan, kuis
+   ========================================================== */
 const $ = (selektor, induk = document) => induk.querySelector(selektor);
 const $$ = (selektor, induk = document) => [...induk.querySelectorAll(selektor)];
 
@@ -202,3 +239,31 @@ function tampilHasil() {
 }
 
 tampilSoal();
+
+
+/* ---------- Animasi kotak: muncul pelan saat di-scroll ---------- */
+const kurangiGerak = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (!kurangiGerak && 'IntersectionObserver' in window) {
+    const pengamat = new IntersectionObserver((daftar) => {
+        daftar.forEach((entri) => {
+            if (entri.isIntersecting) {
+                entri.target.classList.add('muncul');
+                pengamat.unobserve(entri.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    $$('.Profile-kartu').forEach((kartu, urutan) => {
+        kartu.classList.add('anim-awal');
+        kartu.style.setProperty('--jeda', (urutan % 3) * 0.12 + 's');   // kotak sebaris muncul berurutan
+
+        // setelah animasi masuk selesai, bersihkan kelasnya supaya efek hover tetap jalan
+        kartu.addEventListener('animationend', () => {
+            kartu.classList.remove('anim-awal', 'muncul');
+            kartu.style.removeProperty('--jeda');
+        }, { once: true });
+
+        pengamat.observe(kartu);
+    });
+}
